@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=, initial-scale=1.0">
+    <title>FantasyGen</title>
+    <link rel="apple-touch-icon" sizes="180x180" href="image/fav/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="image/fav/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="image/fav/favicon-16x16.png" />
+    <link rel="manifest" href="image/fav/site.webmanifest" />
+    <style>
+        :root {
+            --osn-color: #EDDBD4;
+            --txt-color: #44332c;
+            --accent-color: #8a5d3b;
+            --light-accent: #c9a992;
+            --card-bg: rgba(255, 255, 255, 0.7);
+            --magic-purple: #9d8cc9;
+        }
+
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        @font-face {
+            font-family: "abcd";
+            src: url("https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&display=swap");
+        }
+
+        body {
+            font-family: 'El Messiri', sans-serif;
+            color: var(--txt-color);
+            background-color: var(--osn-color);
+            padding: 2vw;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2vw;
+        }
+
+        .logo {
+            height: 15vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .logo svg {
+            width: 10vw;
+            height: 10vw;
+            fill: var(--txt-color);
+        }
+
+        main {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 2vw;
+            width: 100%;
+            max-width: 90vw;
+        }
+
+        main h1 {
+            font-size: 3.5vw;
+            text-align: center;
+            margin-bottom: 1vw;
+            color: var(--txt-color);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        #generate-btn {
+            color: var(--osn-color);
+            background-color: var(--txt-color);
+            border: none;
+            padding: 1.2vw 2.5vw;
+            border-radius: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1vw;
+            font-size: 1.8vw;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        #generate-btn:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+        }
+
+        #generate-btn:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        #generate-btn svg {
+            width: 2.5vw;
+            height: 2.5vw;
+            transition: all 0.3s ease;
+        }
+
+        #generate-btn:hover svg {
+            transform: rotate(30deg);
+            fill: #f8d7b4;
+        }
+
+        details {
+            width: 90vw;
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            padding: 2vw;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--light-accent);
+        }
+
+        summary {
+            font-size: 2vw;
+            font-weight: bold;
+            cursor: pointer;
+            padding: 1vw;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            color: var(--accent-color);
+        }
+
+        summary::before {
+            content: "⚪";
+            margin-right: 1vw;
+            font-size: 1.8vw;
+            transition: transform 0.3s ease;
+        }
+
+        details[open] summary::before {
+            content: "⚫";
+            transform: rotate(180deg);
+        }
+
+        .filters {
+            margin-top: 2vw;
+        }
+
+        .block {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3vw;
+            margin-bottom: 2vw;
+            justify-content: space-between;
+        }
+
+        .minib1 {
+            flex: 1;
+            min-width: 40vw;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.8), rgba(237, 219, 212, 0.6));
+            padding: 2.5vw;
+            border-radius: 15px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .minib1 p {
+            font-size: 1.8vw;
+            font-weight: bold;
+            margin-bottom: 1.5vw;
+            border-bottom: 2px solid var(--light-accent);
+            padding-bottom: 0.8vw;
+            color: var(--accent-color);
+        }
+
+        .radio-group, .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2vw;
+        }
+
+        .radio-label, .checkbox-label {
+            display: flex;
+            align-items: center;
+            font-size: 1.6vw;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            padding: 0.8vw;
+            border-radius: 8px;
+        }
+
+        .radio-label:hover, .checkbox-label:hover {
+            background-color: rgba(201, 169, 146, 0.2);
+        }
+
+        .custom-radio, .custom-checkbox {
+            display: none;
+        }
+
+        .radio-label span, .checkbox-label span {
+            display: flex;
+            align-items: center;
+        }
+
+        .radio-label span::before, .checkbox-label span::before {
+            content: '';
+            display: inline-block;
+            width: 2.2vw;
+            height: 2.2vw;
+            margin-right: 1.2vw;
+            border: 2px solid var(--accent-color);
+            transition: all 0.2s ease;
+        }
+
+        .radio-label span::before {
+            border-radius: 50%;
+        }
+
+        .checkbox-label span::before {
+            border-radius: 5px;
+        }
+
+        .custom-radio:checked + span::before {
+            background: radial-gradient(circle, var(--accent-color) 40%, transparent 45%);
+            border-color: var(--accent-color);
+            box-shadow: 0 0 5px var(--magic-purple);
+        }
+
+        .custom-checkbox:checked + span::before {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23EDDBD4' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");
+            background-size: 70%;
+            background-position: center;
+            background-repeat: no-repeat;
+            box-shadow: 0 0 5px var(--magic-purple);
+        }
+
+        #exclude-input {
+            width: 100%;
+            padding: 1.2vw;
+            margin-top: 1vw;
+            border: 2px solid var(--light-accent);
+            border-radius: 10px;
+            font-size: 1.6vw;
+            font-family: inherit;
+            background-color: rgba(255, 255, 255, 0.7);
+            transition: all 0.3s ease;
+        }
+
+        #exclude-input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(138, 93, 59, 0.3);
+        }
+
+        .result-container {
+            width: 90vw;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(237, 219, 212, 0.7));
+            border-radius: 20px;
+            padding: 3vw;
+            margin-top: 2vw;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+            border: 1px solid var(--light-accent);
+            display: none;
+        }
+
+        .result-container h2 {
+            font-size: 2.5vw;
+            text-align: center;
+            margin-bottom: 2.5vw;
+            color: var(--accent-color);
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .result-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2.5vw;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .result-field {
+            margin-bottom: 2.5vw;
+            padding-bottom: 2vw;
+            border-bottom: 2px dashed var(--light-accent);
+        }
+
+        .result-field:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .result-field h3 {
+            font-size: 2vw;
+            color: var(--accent-color);
+            margin-bottom: 1.2vw;
+            display: flex;
+            align-items: center;
+        }
+
+        .result-field h3::before {
+            content: "✨";
+            margin-right: 1vw;
+        }
+
+        .result-field p {
+            font-size: 1.7vw;
+            line-height: 1.6;
+            padding-left: 2.5vw;
+        }
+
+        #copy-btn {
+            margin-top: 2.5vw;
+            background: linear-gradient(to right, var(--accent-color), var(--magic-purple));
+            color: white;
+            font-size: 1.6vw;
+            padding: 1vw 2vw;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        #copy-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+            background: linear-gradient(to right, var(--magic-purple), var(--accent-color));
+        }
+
+        @media (max-width: 768px) {
+            main h1 {
+                font-size: 6vw;
+            }
+            
+            #generate-btn {
+                font-size: 4vw;
+                padding: 3vw 5vw;
+            }
+            
+            #generate-btn svg {
+                width: 5vw;
+                height: 5vw;
+            }
+            
+            summary {
+                font-size: 4vw;
+            }
+            
+            .minib1 {
+                min-width: 80vw;
+            }
+            
+            .minib1 p {
+                font-size: 4vw;
+            }
+            
+            .radio-label, .checkbox-label {
+                font-size: 3.8vw;
+            }
+            
+            .radio-label span::before, .checkbox-label span::before {
+                width: 4vw;
+                height: 4vw;
+                margin-right: 3vw;
+            }
+            
+            #exclude-input {
+                font-size: 3.8vw;
+                padding: 2vw;
+            }
+            
+            .result-container h2 {
+                font-size: 5vw;
+            }
+            
+            .result-field h3 {
+                font-size: 4.5vw;
+            }
+            
+            .result-field p {
+                font-size: 4vw;
+            }
+            
+            #copy-btn {
+                font-size: 3.8vw;
+                padding: 2vw 4vw;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="image/logo.png" alt="">
+        </div>
+    </header>
+    <main>
+        <h1>Создаем Магический Образ</h1>
+        <button id="generate-btn">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"/>
+                <path d="M12.5 7H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+            </svg>
+            Генерировать
+        </button>
+        
+        <details>
+            <summary>Настроить генерацию</summary>
+            <div class="filters">
+                <div class="block">
+                    <div class="minib1">
+                        <p>Пол персонажа</p>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="gender" value="male" class="custom-radio">
+                                <span>Мужской</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="gender" value="female" class="custom-radio">
+                                <span>Женский</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="gender" value="any" checked class="custom-radio">
+                                <span>Любой</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="minib1">
+                        <p>Телосложение персонажа</p>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="body" value="slim" class="custom-radio">
+                                <span>Худощавое</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="body" value="athletic" class="custom-radio">
+                                <span>Атлетичное</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="body" value="curvy" class="custom-radio">
+                                <span>Пышное</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="body" value="any" checked class="custom-radio">
+                                <span>Любое</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="block">
+                    <div class="minib1">
+                        <p>Исключить расы</p>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="exclude-race" value="orc" class="custom-checkbox">
+                                <span>Орки</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="exclude-race" value="goblin" class="custom-checkbox">
+                                <span>Гоблины</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="exclude-race" value="troll" class="custom-checkbox">
+                                <span>Тролли</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="exclude-race" value="dwarf" class="custom-checkbox">
+                                <span>Дворфы</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="exclude-race" value="elf" class="custom-checkbox">
+                                <span>Эльфы</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="exclude-race" value="fairy" class="custom-checkbox">
+                                <span>Феи</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="minib1">
+                        <p>Желаемые элементы</p>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="include-element" value="wings" class="custom-checkbox">
+                                <span>Крылья</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="include-element" value="magic" class="custom-checkbox">
+                                <span>Магия</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="include-element" value="armor" class="custom-checkbox">
+                                <span>Доспехи</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="include-element" value="crown" class="custom-checkbox">
+                                <span>Короны/тиары</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="block">
+                    <div class="minib1">
+                        <label for="exclude-input">Исключить что-то еще (через запятую):</label>
+                        <input type="text" id="exclude-input" name="exclude-custom" placeholder="например, андроиды, русалки">
+                    </div>
+                </div>
+            </div>
+        </details>
+
+        <div class="result-container">
+            <h2>Ваш фэнтези-образ:</h2>
+            <div class="result-card">
+                <div class="result-field">
+                    <h3>Персонаж:</h3>
+                    <p id="character-result">Здесь появится описание персонажа</p>
+                </div>
+                <div class="result-field">
+                    <h3>Локация:</h3>
+                    <p id="location-result">Здесь появится описание локации</p>
+                </div>
+                <div class="result-field">
+                    <h3>Стиль и антураж:</h3>
+                    <p id="style-result">Здесь появится описание стиля</p>
+                </div>
+                <div class="result-field">
+                    <h3>Сцена и предыстория:</h3>
+                    <p id="story-result">Здесь появится описание сцены</p>
+                </div>
+                <button id="copy-btn">Копировать бриф</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.getElementById('generate-btn').addEventListener('click', function() {
+            const characterResult = document.getElementById('character-result');
+            const locationResult = document.getElementById('location-result');
+            const styleResult = document.getElementById('style-result');
+            const storyResult = document.getElementById('story-result');
+            const resultContainer = document.querySelector('.result-container');
+            
+            const characters = [
+                "Эльфийка-чародейка с серебряными волосами и аметистовыми глазами",
+                "Воин-оборотень с шерстью цвета ночного неба и горящими глазами",
+                "Полудемоница-искусительница с алыми волосами и острыми когтями",
+                "Гном-изобретатель с механической рукой и очками на кончике носа"
+            ];
+            
+            const locations = [
+                "Заброшенная башня на краю света, окруженная вечным штормом",
+                "Цветущая поляна в зачарованном лесу, где светлячки танцуют в воздухе",
+                "Подземный город кристаллов, освещенный их внутренним сиянием",
+                "Древний храм на вершине горы, где духи предков шепчутся на ветру"
+            ];
+            
+            const styles = [
+                "Готическое платье с кружевами и шипами, макияж в стиле смоки айс",
+                "Кожаный доспех с меховой отделкой, практичный и устрашающий",
+                "Шелковые одежды пастельных тонов с вышитыми магическими символами",
+                "Стимпанк-костюм с шестеренками, трубками и медными деталями"
+            ];
+            
+            const stories = [
+                "Ищет потерянную реликвию, способную восстановить магический баланс мира",
+                "Скрывается от охотников на магов, пытаясь контролировать свои силы",
+                "Путешествует между мирами в поисках своего настоящего дома",
+                "Защищает древнее знание, которое может попасть в не те руки"
+            ];
+            
+            characterResult.textContent = characters[Math.floor(Math.random() * characters.length)];
+            locationResult.textContent = locations[Math.floor(Math.random() * locations.length)];
+            styleResult.textContent = styles[Math.floor(Math.random() * styles.length)];
+            storyResult.textContent = stories[Math.floor(Math.random() * stories.length)];
+            
+            resultContainer.style.display = 'block';
+            
+            resultContainer.scrollIntoView({ behavior: 'smooth' });
+        });
+        
+        document.getElementById('copy-btn').addEventListener('click', function() {
+            const character = document.getElementById('character-result').textContent;
+            const location = document.getElementById('location-result').textContent;
+            const style = document.getElementById('style-result').textContent;
+            const story = document.getElementById('story-result').textContent;
+            
+            const textToCopy = `Персонаж: ${character}\nЛокация: ${location}\nСтиль: ${style}\nСцена: ${story}`;
+            
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                const originalText = this.textContent;
+                this.textContent = 'Скопировано!';
+                setTimeout(() => {
+                    this.textContent = originalText;
+                }, 2000);
+            });
+        });
+    </script>
+</body>
+</html>
+
